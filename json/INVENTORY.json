@@ -777,15 +777,7 @@
                     "hierarchyMapping": {
                       "Country": {
                         "forReceipt": [
-                          "Central Facility"
-                        ],
-                        "forIssue": [
-                          "County"
-                        ]
-                      },
-                      "County": {
-                        "forReceipt": [
-                          "Country"
+                          "IDA Foundation"
                         ],
                         "forIssue": [
                           "District"
@@ -793,15 +785,7 @@
                       },
                       "District": {
                         "forReceipt": [
-                          "County"
-                        ],
-                        "forIssue": [
-                          "Health Facility"
-                        ]
-                      },
-                      "Health Facility": {
-                        "forReceipt": [
-                          "District"
+                          "Country"
                         ],
                         "forIssue": [
                           "Distribution Point"
@@ -809,7 +793,7 @@
                       },
                       "Distribution Point": {
                         "forReceipt": [
-                          "Health Facility"
+                          "District"
                         ],
                         "forIssue": [
                           "DELIVERY_TEAM"
@@ -854,6 +838,10 @@
               "includeInSummary": true,
               "includeInForm": true,
               "validations": [
+                {
+                  "type": "allowManualEntry",
+                  "value": false
+                },
                 {
                   "type": "required",
                   "value": true,
@@ -943,15 +931,7 @@
                     "hierarchyMapping": {
                       "Country": {
                         "forReceipt": [
-                          "Central Facility"
-                        ],
-                        "forIssue": [
-                          "County"
-                        ]
-                      },
-                      "County": {
-                        "forReceipt": [
-                          "Country"
+                          "IDA Foundation"
                         ],
                         "forIssue": [
                           "District"
@@ -959,15 +939,7 @@
                       },
                       "District": {
                         "forReceipt": [
-                          "County"
-                        ],
-                        "forIssue": [
-                          "Health Facility"
-                        ]
-                      },
-                      "Health Facility": {
-                        "forReceipt": [
-                          "District"
+                          "Country"
                         ],
                         "forIssue": [
                           "Distribution Point"
@@ -975,7 +947,7 @@
                       },
                       "Distribution Point": {
                         "forReceipt": [
-                          "Health Facility"
+                          "District"
                         ],
                         "forIssue": [
                           "DELIVERY_TEAM"
@@ -1049,22 +1021,6 @@
               "errorMessage": "",
               "isMultiSelect": false,
               "enums": [
-                {
-                  "code": "TRUCK",
-                  "name": "INVENTORY_TRANSPORT_TYPE_TRUCK"
-                },
-                {
-                  "code": "VAN",
-                  "name": "INVENTORY_TRANSPORT_TYPE_VAN"
-                },
-                {
-                  "code": "PICK_UP",
-                  "name": "INVENTORY_TRANSPORT_TYPE_PICK_UP"
-                },
-                {
-                  "code": "JEEP",
-                  "name": "INVENTORY_TRANSPORT_TYPE_JEEP"
-                },
                 {
                   "code": "CANOE",
                   "name": "INVENTORY_TRANSPORT_TYPE_CANOE"
@@ -1143,6 +1099,11 @@
                   "type": "required",
                   "value": true,
                   "message": "INVENTORY_WAYBILL_NUMBER_REQUIRED_MESSAGE"
+                },
+                {
+                  "type": "pattern",
+                  "value": "^[a-zA-Z0-9 ]+$",
+                  "message": "INVENTORY_WAYBILL_NUMBER_HELPTEXT"
                 }
               ]
             }
@@ -2176,15 +2137,7 @@
                     "hierarchyMapping": {
                       "Country": {
                         "forReceipt": [
-                          "Central Facility"
-                        ],
-                        "forIssue": [
-                          "County"
-                        ]
-                      },
-                      "County": {
-                        "forReceipt": [
-                          "Country"
+                          "IDA Foundation"
                         ],
                         "forIssue": [
                           "District"
@@ -2192,15 +2145,7 @@
                       },
                       "District": {
                         "forReceipt": [
-                          "County"
-                        ],
-                        "forIssue": [
-                          "Health Facility"
-                        ]
-                      },
-                      "Health Facility": {
-                        "forReceipt": [
-                          "District"
+                          "Country"
                         ],
                         "forIssue": [
                           "Distribution Point"
@@ -2208,7 +2153,7 @@
                       },
                       "Distribution Point": {
                         "forReceipt": [
-                          "Health Facility"
+                          "District"
                         ],
                         "forIssue": [
                           "DELIVERY_TEAM"
@@ -2252,6 +2197,10 @@
               "systemDate": false,
               "includeInSummary": true,
               "validations": [
+                {
+                  "type": "allowManualEntry",
+                  "value": false
+                },
                 {
                   "type": "required",
                   "value": true,
@@ -2371,15 +2320,7 @@
                     "hierarchyMapping": {
                       "Country": {
                         "forReceipt": [
-                          "Central Facility"
-                        ],
-                        "forIssue": [
-                          "County"
-                        ]
-                      },
-                      "County": {
-                        "forReceipt": [
-                          "Country"
+                          "IDA Foundation"
                         ],
                         "forIssue": [
                           "District"
@@ -2387,15 +2328,7 @@
                       },
                       "District": {
                         "forReceipt": [
-                          "County"
-                        ],
-                        "forIssue": [
-                          "Health Facility"
-                        ]
-                      },
-                      "Health Facility": {
-                        "forReceipt": [
-                          "District"
+                          "Country"
                         ],
                         "forIssue": [
                           "Distribution Point"
@@ -2403,7 +2336,7 @@
                       },
                       "Distribution Point": {
                         "forReceipt": [
-                          "Health Facility"
+                          "District"
                         ],
                         "forIssue": [
                           "DELIVERY_TEAM"
@@ -3284,6 +3217,10 @@
                       "name": "stockReceiptDetails",
                       "data": [
                         {
+                          "key": "receiptUnit",
+                          "value": "{{fn:stockReceiptUnit()}}"
+                        },
+                        {
                           "key": "stockEntryType",
                           "value": "{{fn:getStockEntryTypeFromFields(item.items[0].additionalFields.fields)}}"
                         },
@@ -3420,6 +3357,10 @@
               {
                 "key": "quantity",
                 "value": "{{fn:bottlesToMl(navigation.quantity)}}"
+              },
+              {
+                "key": "receiptUnit",
+                "value": "{{navigation.receiptUnit}}"
               },
               {
                 "key": "transactionReason",
@@ -3699,6 +3640,11 @@
                   "type": "minLength",
                   "value": "3",
                   "message": "INVENTORY_TEXT_MIN_LENGTH_ERROR_MESSAGE"
+                },
+                {
+                  "type": "pattern",
+                  "value": "^[a-zA-Z0-9 ]+$",
+                  "message": "INVENTORY_WAYBILL_NUMBER_HELPTEXT"
                 }
               ],
               "errorMessage": "",
@@ -3721,7 +3667,14 @@
               "deleteFlag": false,
               "innerLabel": "",
               "systemDate": false,
-              "visibilityCondition": {},
+              "visibilityCondition": {
+                "expression": [
+                  {
+                    "condition": "navigation.receiptUnit != 'PIECES'",
+                    "type": "custom"
+                  }
+                ]
+              },
               "validations": [
                 {
                   "type": "required",
@@ -3732,6 +3685,55 @@
                   "type": "regex",
                   "value": "^[0-9]+$",
                   "message": "INVENTORY_VALID_NUMBER_REQUIRED_MESSAGE"
+                }
+              ],
+              "errorMessage": "",
+              "isMultiSelect": false,
+              "enums": null
+            },
+            {
+              "type": "integer",
+              "label": "APPONE_INVENTORY_QUANTITY_RECEIVED_LABEL_PIECES",
+              "order": 7.05,
+              "value": "{{navigation.quantity}}",
+              "format": "text",
+              "hidden": false,
+              "tooltip": "",
+              "helpText": "",
+              "infoText": "",
+              "readOnly": false,
+              "fieldName": "quantityReceived",
+              "deleteFlag": false,
+              "innerLabel": "",
+              "systemDate": false,
+              "visibilityCondition": {
+                "expression": [
+                  {
+                    "condition": "navigation.receiptUnit == 'PIECES'",
+                    "type": "custom"
+                  }
+                ]
+              },
+              "validations": [
+                {
+                  "type": "required",
+                  "value": true,
+                  "message": "QUANTITY_RECEIVED_REQUIRED_ERROR_MESSAGE"
+                },
+                {
+                  "type": "min",
+                  "value": 1,
+                  "message": "QUANTITY_RECEIVED_MIN_REQUIRED_ERROR_MESSAGE"
+                },
+                {
+                  "type": "max",
+                  "value": 10000000,
+                  "message": "QUANTITY_MAX_ERROR_MESSAGE"
+                },
+                {
+                  "type": "regex",
+                  "value": "^[0-9]+$",
+                  "message": "QUANTITY_VALID_NUMBER_ERROR_MESSAGE"
                 }
               ],
               "errorMessage": "",
@@ -3753,7 +3755,14 @@
               "deleteFlag": false,
               "innerLabel": "",
               "systemDate": false,
-              "visibilityCondition": {},
+              "visibilityCondition": {
+                "expression": [
+                  {
+                    "condition": "navigation.receiptUnit != 'PIECES'",
+                    "type": "custom"
+                  }
+                ]
+              },
               "computedValue": {
                 "sourceField": "quantity",
                 "divideBy": 50,
