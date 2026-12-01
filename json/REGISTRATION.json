@@ -5740,16 +5740,6 @@
                   "message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_mandatory_message_addmember"
                 },
                 {
-                  "type": "minAge",
-                  "value": 0,
-                  "message": "AGE_VALIDATION_ADDMEMBER"
-                },
-                {
-                  "type": "maxAge",
-                  "value": 59,
-                  "message": "AGE_VALIDATION_ADDMEMBER"
-                },
-                {
                   "type": "minAgeHead",
                   "value": 216,
                   "message": "AGE_VALIDATION"
@@ -5763,6 +5753,32 @@
               "errorMessage": "",
               "isMultiSelect": false,
               "required.message": "APPONE_REGISTRATION_BENEFICIARYDETAILS_label_dobPicker_mandatory_message_addmember"
+            },
+            {
+              "type": "string",
+              "label": "",
+              "order": 4.5,
+              "value": "",
+              "format": "text",
+              "hidden": false,
+              "readOnly": true,
+              "required": true,
+              "fieldName": "ageLimitCheck",
+              "innerLabel": "AGE_VALIDATION_ADDMEMBER",
+              "validations": [
+                {
+                  "type": "required",
+                  "value": true,
+                  "message": "AGE_VALIDATION_ADDMEMBER"
+                }
+              ],
+              "visibilityCondition": {
+                "expression": [
+                  {
+                    "condition": "calculateAgeInMonths(beneficiaryDetails.dobPicker)>=60"
+                  }
+                ]
+              }
             },
             {
               "type": "string",
