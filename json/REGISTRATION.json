@@ -6165,7 +6165,7 @@
               "actionType": "UPDATE_EVENT",
               "properties": {
                 "stopOnError": true,
-                "entity": "IndividualModel",
+                "entity": "HouseholdModel, IndividualModel, TaskModel",
                 "onError": [
                   {
                     "actionType": "SHOW_TOAST",
